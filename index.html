@@ -47,6 +47,9 @@ h3 { font-size:25px; margin:2px 0 8px }
 .rad small { display:block; font-size:15px; color:var(--dempet) }
 .status { display:inline-block; font-size:14px; font-weight:600; color:var(--ok) }
 .status.nei { color:var(--mangler); background:var(--manglerbg); padding:1px 8px; border-radius:6px }
+.dag .galleri { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px }
+.dag .galleri img { aspect-ratio:4/3; border-radius:8px }
+.dag .galleri img:first-child { grid-column:1/-1; aspect-ratio:16/9 }
 footer { border-top:1px solid var(--linje); margin-top:48px; padding-top:18px; color:var(--dempet); font-size:14px }
 </style>
 </head>
@@ -95,7 +98,8 @@ const DELER = [
     ['Natt','Inoga Lodge','To dobbeltrom, alle måltider inkludert.']]},
   { d:'2027-01-25', t:'Serengeti', tekst:'Endeløse sletter, og gode sjanser for løve, leopard, gepard og elefant.', r:[
     ['Dag','Safari i Serengeti nasjonalpark',''],
-    ['Natt','Serengeti Queens Camp','Teltcamp. To dobbeltrom, alle måltider inkludert.']]},
+    ['Natt','Serengeti Queens Camp','Teltcamp. To dobbeltrom, alle måltider inkludert. Vi har fire netter hos Serengeti Queens, to i Serengeti og to i Ndutu. <a href="https://youtu.be/aSvysiFXO4w">Se video fra campen</a>']],
+    galleri:[['camp-telt','Et av teltene hos Serengeti Queens Camp, sett utenfra']]},
   { d:'2027-01-26', t:'Hel dag i Serengeti', r:[
     ['Dag','Safari hele dagen','Valgfritt mot tillegg: ballongtur tidlig om morgenen, eller safari til fots.'],
     ['Natt','Serengeti Queens Camp','Alle måltider inkludert.']]},
@@ -110,7 +114,7 @@ const DELER = [
     ['Natt','Inoga Lodge','To dobbeltrom, alle måltider inkludert.']]},
   { d:'2027-01-30', t:'Lake Manyara og tilbake til Arusha', tekst:'Siste safaridag, i skogen der løvene klatrer i trærne.', r:[
     ['Morgen','Safari i Lake Manyara','Frokost og lunsj inkludert. Turen med Godlove slutter i Arusha.'],
-    ['Natt','Arusha','Hotell kommer.',false]], mangler:'Hotell i Arusha, natt til 31. januar'}]},
+    ['Natt','Given House, Arusha','Samme sted som natt til 24. januar.']]}]},
  { id:'jambiani', navn:'Jambiani', periode:'31. januar til 4. februar, sørøst på Zanzibar', dager:[
   { d:'2027-01-31', t:'Fly til Zanzibar', bilde:'jambiani', r:[
     ['12:30','Arusha til Zanzibar','Flightlink YS 104, lander 13:45. Oppmøte 10:30.',true],
@@ -140,14 +144,14 @@ const langdato = s => { const t = dato(s).toLocaleDateString('nb-NO',{weekday:'l
 const na = new Date(), idag = new Date(na.getFullYear(), na.getMonth(), na.getDate());
 const rad = ([nar,hva,mer,ok]) => `<div class="rad"><b>${nar}</b><div>${hva}${mer?`<small>${mer}</small>`:''}${ok===true?'<span class="status">Booket</span>':ok===false?'<span class="status nei">Ikke klart</span>':''}</div></div>`;
 $('plan').innerHTML = DELER.map(p => `<section><h2 id="${p.id}" style="scroll-margin-top:64px">${p.navn}</h2><p class="periode">${p.periode}</p>${p.dager.map(g =>
-  `<article class="dag${+dato(g.d)===+idag?' idag':''}" id="d${g.d}">${g.bilde?`<img src="bilder/${g.bilde}.jpg" alt="${g.t}" loading="lazy">`:''}<div class="inn"><p class="dato">${langdato(g.d)}</p><h3>${g.t}</h3>${g.tekst?`<p>${g.tekst}</p>`:''}${g.r.map(rad).join('')}</div></article>`).join('')}</section>`).join('');
+  `<article class="dag${+dato(g.d)===+idag?' idag':''}" id="d${g.d}">${g.bilde?`<img src="bilder/${g.bilde}.jpg" alt="${g.t}" loading="lazy">`:''}<div class="inn"><p class="dato">${langdato(g.d)}</p><h3>${g.t}</h3>${g.tekst?`<p>${g.tekst}</p>`:''}${g.r.map(rad).join('')}${g.galleri?`<div class="galleri">${g.galleri.map(([f,a])=>`<img src="bilder/${f}.jpg" alt="${a}" loading="lazy">`).join('')}</div>`:''}</div></article>`).join('')}</section>`).join('');
 $('meny').innerHTML = DELER.map(p => `<a href="#${p.id}">${p.navn}</a>`).join('') + '<a href="#bagasje">Bagasje</a>';
 const mangler = DELER.flatMap(p => p.dager).filter(g => g.mangler).map(g => g.mangler);
 if (mangler.length) $('mangel').innerHTML = `<h2>Dette er ikke klart ennå</h2><ul>${mangler.map(m => `<li>${m}</li>`).join('')}</ul>`; else $('mangel').remove();
 const igjen = Math.round((dato('2027-01-21') - idag) / 864e5);
 $('teller').textContent = igjen > 1 ? `${igjen} dager igjen` : igjen === 1 ? 'Vi reiser i morgen' : igjen === 0 ? 'Vi reiser i dag' : '';
 $('oppdatert').textContent = OPPDATERT;
-$('kreditt').innerHTML = KREDITT.length ? 'Bilder fra Wikimedia Commons, beskåret: ' + KREDITT.map(([n,f,l,s,u]) => `<a href="${s}">${n}</a> av ${f} (${u?`<a href="${u}">${l}</a>`:l})`).join(', ') + '.' : '';
+$('kreditt').innerHTML = KREDITT.length ? 'Bilder fra Wikimedia Commons, beskåret: ' + KREDITT.map(([n,f,l,s,u]) => `<a href="${s}">${n}</a> av ${f} (${u?`<a href="${u}">${l}</a>`:l})`).join(', ') + '. Bilde av teltet: <a href="https://serengetiqueenscamp.com/">Serengeti Queens Camp</a>.' : '';
 </script>
 </body>
 </html>
