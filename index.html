@@ -10,9 +10,9 @@
 <meta property="og:image" content="https://tbruaset.github.io/tanzania-2027/bilder/serengeti.jpg">
 <meta property="og:description" content="Reiseplanen dag for dag, 21. januar til 11. februar.">
 <style>
-:root { --bg:#f6f0e4; --blekk:#2a221a; --dempet:#6d6050; --kort:#fffaf0; --linje:#dfd2bb; --aksent:#a3431c; --ok:#2f6b45; --mangler:#8a5a00; --manglerbg:#fbe9bf }
+:root { --bg:#f6f0e4; --blekk:#2a221a; --dempet:#6d6050; --kort:#fffaf0; --linje:#dfd2bb; --aksent:#a3431c; --ok:#2f6b45; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg:#17130e; --blekk:#f2e9d9; --dempet:#b5a891; --kort:#221c15; --linje:#3d3327; --aksent:#ee9562; --ok:#86c79d; --mangler:#f3c969; --manglerbg:#3b2e12 }
+  :root { --bg:#17130e; --blekk:#f2e9d9; --dempet:#b5a891; --kort:#221c15; --linje:#3d3327; --aksent:#ee9562; --ok:#86c79d; }
 }
 * { box-sizing:border-box }
 html { scroll-behavior:smooth }
@@ -32,9 +32,6 @@ nav div { max-width:860px; margin:0 auto; padding:0 12px; display:flex; overflow
 nav a { padding:14px 10px; white-space:nowrap; text-decoration:none; font-size:15px; font-weight:600; color:inherit }
 h2 { font-size:34px; margin:54px 0 4px }
 .periode { margin:0 0 18px; color:var(--dempet) }
-.mangel { background:var(--manglerbg); border-radius:12px; padding:18px 20px; margin-top:28px }
-.mangel h2 { font-size:22px; margin:0 0 8px }
-.mangel ul { margin:0; padding-left:20px }
 .dag { background:var(--kort); border:1px solid var(--linje); border-radius:14px; overflow:hidden; margin:0 0 16px; scroll-margin-top:64px }
 .dag.idag { outline:3px solid var(--aksent) }
 .dag img { display:block; width:100%; aspect-ratio:21/9; object-fit:cover }
@@ -46,7 +43,6 @@ h3 { font-size:25px; margin:2px 0 8px }
 .rad b { font-weight:600 }
 .rad small { display:block; font-size:15px; color:var(--dempet) }
 .status { display:inline-block; font-size:14px; font-weight:600; color:var(--ok) }
-.status.nei { color:var(--mangler); background:var(--manglerbg); padding:1px 8px; border-radius:6px }
 .dag .galleri { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px }
 .dag .galleri img { aspect-ratio:4/3; border-radius:8px }
 .dag .galleri img:first-child { grid-column:1/-1; aspect-ratio:16/9 }
@@ -61,7 +57,6 @@ footer { border-top:1px solid var(--linje); margin-top:48px; padding-top:18px; c
 </div></header>
 <nav aria-label="Deler av reisen"><div id="meny"></div></nav>
 <main>
-  <section class="mangel" id="mangel"></section>
   <div id="plan"></div>
   <h2 id="bagasje">Bagasje</h2>
   <p class="periode">De små flyene i Tanzania har strengest grense, så pakk etter dem.</p>
@@ -76,7 +71,7 @@ footer { border-top:1px solid var(--linje); margin-top:48px; padding-top:18px; c
 </main>
 <script>
 // ALT INNHOLD LIGGER HER. Ikke legg inn bookingreferanser, billettnumre, etternavn, telefon eller pris: siden er åpen.
-// ok:true = booket, ok:false = mangler (havner da automatisk i lista øverst via "mangler").
+// true sist i en rad = merket «Booket».
 const OPPDATERT = '26. desember 2026';
 const DELER = [
  { id:'ut', navn:'Reisen ned', periode:'21. til 22. januar', dager:[
@@ -118,14 +113,14 @@ const DELER = [
  { id:'jambiani', navn:'Jambiani', periode:'31. januar til 4. februar, sørøst på Zanzibar', dager:[
   { d:'2027-01-31', t:'Fly til Zanzibar', bilde:'jambiani', r:[
     ['12:30','Arusha til Zanzibar','Flightlink YS 104, lander 13:45. Oppmøte 10:30.',true],
-    ['4 netter','Jambiani','Hotell kommer.',false]], mangler:'Hotell i Jambiani, 31. januar til 4. februar'}]},
+    ['4 netter','Jambiani','Hotell kommer.']]}]},
  { id:'nungwi', navn:'Nungwi', periode:'4. til 10. februar, helt nord på Zanzibar', dager:[
   { d:'2027-02-04', t:'Videre til Nungwi', bilde:'nungwi', r:[
-    ['6 netter','Nungwi','Hotell kommer.',false]], mangler:'Hotell i Nungwi, 4. til 10. februar'}]},
+    ['6 netter','Nungwi','Hotell kommer.']]}]},
  { id:'hjem', navn:'Hjem', periode:'10. til 11. februar', dager:[
   { d:'2027-02-10', t:'Zanzibar til Dar es Salaam og hjemover', r:[
     ['19:00','Zanzibar til Dar es Salaam','Flightlink YS 110, lander 19:20 på terminal 2. Oppmøte 17:00.',true],
-    ['23:59','Dar es Salaam til Amsterdam','KLM KL 569 fra terminal 3, lander 07:40 neste morgen. Booket for alle fire. Thomas og Dag venter på billettbekreftelse fra SAS.',true]], mangler:'Billettbekreftelse fra SAS på hjemreisen for Thomas og Dag (flyene er booket)'},
+    ['23:59','Dar es Salaam til Amsterdam','KLM KL 569 fra terminal 3, lander 07:40 neste morgen. Booket for alle fire. Thomas og Dag venter på billettbekreftelse fra SAS.',true]]},
   { d:'2027-02-11', t:'Amsterdam til Trondheim', tekst:'En hel dag i Amsterdam før siste fly hjem.', r:[
     ['07:40','Vi lander på Schiphol','',true],
     ['21:00','Amsterdam til Trondheim','KLM KL 1155, lander 23:10. Booket for alle fire. Thomas og Dag venter på billettbekreftelse fra SAS.',true]]}]}
@@ -142,12 +137,10 @@ const $ = id => document.getElementById(id);
 const dato = s => { const [a,m,d] = s.split('-').map(Number); return new Date(a, m-1, d) };
 const langdato = s => { const t = dato(s).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'}); return t[0].toUpperCase()+t.slice(1) };
 const na = new Date(), idag = new Date(na.getFullYear(), na.getMonth(), na.getDate());
-const rad = ([nar,hva,mer,ok]) => `<div class="rad"><b>${nar}</b><div>${hva}${mer?`<small>${mer}</small>`:''}${ok===true?'<span class="status">Booket</span>':ok===false?'<span class="status nei">Ikke klart</span>':''}</div></div>`;
+const rad = ([nar,hva,mer,ok]) => `<div class="rad"><b>${nar}</b><div>${hva}${mer?`<small>${mer}</small>`:''}${ok===true?'<span class="status">Booket</span>':''}</div></div>`;
 $('plan').innerHTML = DELER.map(p => `<section><h2 id="${p.id}" style="scroll-margin-top:64px">${p.navn}</h2><p class="periode">${p.periode}</p>${p.dager.map(g =>
   `<article class="dag${+dato(g.d)===+idag?' idag':''}" id="d${g.d}">${g.bilde?`<img src="bilder/${g.bilde}.jpg" alt="${g.t}" loading="lazy">`:''}<div class="inn"><p class="dato">${langdato(g.d)}</p><h3>${g.t}</h3>${g.tekst?`<p>${g.tekst}</p>`:''}${g.r.map(rad).join('')}${g.galleri?`<div class="galleri">${g.galleri.map(([f,a])=>`<img src="bilder/${f}.jpg" alt="${a}" loading="lazy">`).join('')}</div>`:''}</div></article>`).join('')}</section>`).join('');
 $('meny').innerHTML = DELER.map(p => `<a href="#${p.id}">${p.navn}</a>`).join('') + '<a href="#bagasje">Bagasje</a>';
-const mangler = DELER.flatMap(p => p.dager).filter(g => g.mangler).map(g => g.mangler);
-if (mangler.length) $('mangel').innerHTML = `<h2>Dette er ikke klart ennå</h2><ul>${mangler.map(m => `<li>${m}</li>`).join('')}</ul>`; else $('mangel').remove();
 const igjen = Math.round((dato('2027-01-21') - idag) / 864e5);
 $('teller').textContent = igjen > 1 ? `${igjen} dager igjen` : igjen === 1 ? 'Vi reiser i morgen' : igjen === 0 ? 'Vi reiser i dag' : '';
 $('oppdatert').textContent = OPPDATERT;
