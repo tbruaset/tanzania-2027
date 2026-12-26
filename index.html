@@ -10,9 +10,9 @@
 <meta property="og:image" content="https://tbruaset.github.io/tanzania-2027/bilder/serengeti.jpg">
 <meta property="og:description" content="Reiseplanen dag for dag, 21. januar til 11. februar.">
 <style>
-:root { --bg:#f6f0e4; --blekk:#2a221a; --dempet:#6d6050; --kort:#fffaf0; --linje:#dfd2bb; --aksent:#a3431c; --ok:#2f6b45; }
+:root { --bg:#f6f0e4; --blekk:#2a221a; --dempet:#6d6050; --kort:#fffaf0; --linje:#dfd2bb; --aksent:#a3431c; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg:#17130e; --blekk:#f2e9d9; --dempet:#b5a891; --kort:#221c15; --linje:#3d3327; --aksent:#ee9562; --ok:#86c79d; }
+  :root { --bg:#17130e; --blekk:#f2e9d9; --dempet:#b5a891; --kort:#221c15; --linje:#3d3327; --aksent:#ee9562; }
 }
 * { box-sizing:border-box }
 html { scroll-behavior:smooth }
@@ -42,7 +42,6 @@ h3 { font-size:25px; margin:2px 0 8px }
 .rad { display:grid; grid-template-columns:104px 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--linje); font-variant-numeric:tabular-nums }
 .rad b { font-weight:600 }
 .rad small { display:block; font-size:15px; color:var(--dempet) }
-.status { display:inline-block; font-size:14px; font-weight:600; color:var(--ok) }
 .dag .galleri { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px }
 .dag .galleri img { aspect-ratio:4/3; border-radius:8px }
 .dag .galleri img:first-child { grid-column:1/-1; aspect-ratio:16/9 }
@@ -71,17 +70,16 @@ footer { border-top:1px solid var(--linje); margin-top:48px; padding-top:18px; c
 </main>
 <script>
 // ALT INNHOLD LIGGER HER. Ikke legg inn bookingreferanser, billettnumre, etternavn, telefon eller pris: siden er åpen.
-// true sist i en rad = merket «Booket».
 const OPPDATERT = '26. desember 2026';
 const DELER = [
  { id:'ut', navn:'Reisen ned', periode:'21. til 22. januar', dager:[
   { d:'2027-01-21', t:'Trondheim til Amsterdam', r:[
-    ['10:40','Trondheim til Oslo','SAS SK 351, lander 11:40. Innsjekking stenger 10:00.',true],
-    ['12:35','Oslo til Amsterdam','KLM KL 1200, lander 14:30.',true],
-    ['Natt','ibis budget Amsterdam Airport','Schipholweg 185, Badhoevedorp. Innsjekking fra 14:00. To rom med to enkeltsenger.',true]]},
+    ['10:40','Trondheim til Oslo','SAS SK 351, lander 11:40. Innsjekking stenger 10:00.'],
+    ['12:35','Oslo til Amsterdam','KLM KL 1200, lander 14:30.'],
+    ['Natt','ibis budget Amsterdam Airport','Schipholweg 185, Badhoevedorp. Innsjekking fra 14:00. To rom med to enkeltsenger.']]},
   { d:'2027-01-22', t:'Paris og videre til Nairobi', bilde:'nairobi', tekst:'Tidlig opp. Flyet fra Amsterdam går 06:55.', r:[
-    ['06:55','Amsterdam til Paris','KLM KL 1401, lander 08:10 på Charles de Gaulle, terminal 2F.',true],
-    ['11:00','Paris til Nairobi','Air France AF 782 fra terminal 2E, lander 21:35.',true],
+    ['06:55','Amsterdam til Paris','KLM KL 1401, lander 08:10 på Charles de Gaulle, terminal 2F.'],
+    ['11:00','Paris til Nairobi','Air France AF 782 fra terminal 2E, lander 21:35.'],
     ['21:35','Henting på flyplassen','Vi blir kjørt til hotellet.'],
     ['Natt','Kozi Nairobi Airport','To dobbeltrom, frokost inkludert.']]}]},
  { id:'safari', navn:'Safari', periode:'23. til 31. januar, med Godlove og Arem Safaris', dager:[
@@ -112,18 +110,18 @@ const DELER = [
     ['Natt','Given House, Arusha','Samme sted som natt til 24. januar.']]}]},
  { id:'jambiani', navn:'Jambiani', periode:'31. januar til 4. februar, sørøst på Zanzibar', dager:[
   { d:'2027-01-31', t:'Fly til Zanzibar', bilde:'jambiani', r:[
-    ['12:30','Arusha til Zanzibar','Flightlink YS 104, lander 13:45. Oppmøte 10:30.',true],
+    ['12:30','Arusha til Zanzibar','Flightlink YS 104, lander 13:45. Oppmøte 10:30.'],
     ['4 netter','Jambiani','Hotell kommer.']]}]},
  { id:'nungwi', navn:'Nungwi', periode:'4. til 10. februar, helt nord på Zanzibar', dager:[
   { d:'2027-02-04', t:'Videre til Nungwi', bilde:'nungwi', r:[
     ['6 netter','Nungwi','Hotell kommer.']]}]},
  { id:'hjem', navn:'Hjem', periode:'10. til 11. februar', dager:[
   { d:'2027-02-10', t:'Zanzibar til Dar es Salaam og hjemover', r:[
-    ['19:00','Zanzibar til Dar es Salaam','Flightlink YS 110, lander 19:20 på terminal 2. Oppmøte 17:00.',true],
-    ['23:59','Dar es Salaam til Amsterdam','KLM KL 569 fra terminal 3, lander 07:40 neste morgen. Booket for alle fire. Thomas og Dag venter på billettbekreftelse fra SAS.',true]]},
+    ['19:00','Zanzibar til Dar es Salaam','Flightlink YS 110, lander 19:20 på terminal 2. Oppmøte 17:00.'],
+    ['23:59','Dar es Salaam til Amsterdam','KLM KL 569 fra terminal 3, lander 07:40 neste morgen.']]},
   { d:'2027-02-11', t:'Amsterdam til Trondheim', tekst:'En hel dag i Amsterdam før siste fly hjem.', r:[
-    ['07:40','Vi lander på Schiphol','',true],
-    ['21:00','Amsterdam til Trondheim','KLM KL 1155, lander 23:10. Booket for alle fire. Thomas og Dag venter på billettbekreftelse fra SAS.',true]]}]}
+    ['07:40','Vi lander på Schiphol',''],
+    ['21:00','Amsterdam til Trondheim','KLM KL 1155, lander 23:10.']]}]}
 ];
 const KREDITT = [["Serengeti", "Anita Ritenour", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Serengeti_Sunset.jpg", "https://creativecommons.org/licenses/by/2.0"],
   ["Nairobi", "Timothy A. Gonsalves", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Buffalo_Nairobi_Skyline_Savannah_Kenya_May19_R1600769.jpg", "https://creativecommons.org/licenses/by-sa/4.0"],
@@ -137,7 +135,7 @@ const $ = id => document.getElementById(id);
 const dato = s => { const [a,m,d] = s.split('-').map(Number); return new Date(a, m-1, d) };
 const langdato = s => { const t = dato(s).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'}); return t[0].toUpperCase()+t.slice(1) };
 const na = new Date(), idag = new Date(na.getFullYear(), na.getMonth(), na.getDate());
-const rad = ([nar,hva,mer,ok]) => `<div class="rad"><b>${nar}</b><div>${hva}${mer?`<small>${mer}</small>`:''}${ok===true?'<span class="status">Booket</span>':''}</div></div>`;
+const rad = ([nar,hva,mer]) => `<div class="rad"><b>${nar}</b><div>${hva}${mer?`<small>${mer}</small>`:''}</div></div>`;
 $('plan').innerHTML = DELER.map(p => `<section><h2 id="${p.id}" style="scroll-margin-top:64px">${p.navn}</h2><p class="periode">${p.periode}</p>${p.dager.map(g =>
   `<article class="dag${+dato(g.d)===+idag?' idag':''}" id="d${g.d}">${g.bilde?`<img src="bilder/${g.bilde}.jpg" alt="${g.t}" loading="lazy">`:''}<div class="inn"><p class="dato">${langdato(g.d)}</p><h3>${g.t}</h3>${g.tekst?`<p>${g.tekst}</p>`:''}${g.r.map(rad).join('')}${g.galleri?`<div class="galleri">${g.galleri.map(([f,a])=>`<img src="bilder/${f}.jpg" alt="${a}" loading="lazy">`).join('')}</div>`:''}</div></article>`).join('')}</section>`).join('');
 $('meny').innerHTML = DELER.map(p => `<a href="#${p.id}">${p.navn}</a>`).join('') + '<a href="#bagasje">Bagasje</a>';
