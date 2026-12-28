@@ -39,7 +39,7 @@ h2 { font-size:34px; margin:54px 0 4px }
 .dato { margin:0; font-size:15px; font-weight:600; color:var(--aksent) }
 h3 { font-size:25px; margin:2px 0 8px }
 .inn > p { margin:0 0 10px }
-.rad { display:grid; grid-template-columns:104px 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--linje); font-variant-numeric:tabular-nums }
+.rad { display:grid; grid-template-columns:122px 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--linje); font-variant-numeric:tabular-nums }
 .rad b { font-weight:600 }
 .rad small { display:block; font-size:15px; color:var(--dempet) }
 .dag .galleri { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px }
@@ -70,7 +70,7 @@ footer { border-top:1px solid var(--linje); margin-top:48px; padding-top:18px; c
 </main>
 <script>
 // ALT INNHOLD LIGGER HER. Ikke legg inn bookingreferanser, billettnumre, etternavn, telefon eller pris: siden er åpen.
-const OPPDATERT = '27. desember 2026';
+const OPPDATERT = '28. desember 2026';
 const DELER = [
  { id:'ut', navn:'Reisen ned', periode:'21. til 22. januar', dager:[
   { d:'2027-01-21', t:'Trondheim til Amsterdam', r:[
@@ -85,33 +85,37 @@ const DELER = [
  { id:'safari', navn:'Safari', periode:'23. til 31. januar, med Godlove og Arem Safaris', dager:[
   { d:'2027-01-23', t:'Nairobi til Arusha', bilde:'arusha', tekst:'Vi kjører over grensa til Tanzania og videre til Arusha.', r:[
     ['Morgen','Bil fra Nairobi til Arusha',''],
-    ['Natt','Given House, Arusha','To dobbeltrom, frokost inkludert.']]},
+    ['Natt','Given House, Arusha','To dobbeltrom, alle måltider inkludert.']]},
   { d:'2027-01-24', t:'Tarangire', bilde:'tarangire', tekst:'Første safaridag, i parken som er kjent for store elefanter og kjempestore baobabtrær.', r:[
     ['Dag','Safari i Tarangire nasjonalpark',''],
     ['Natt','Inoga Lodge','To dobbeltrom, alle måltider inkludert.']]},
   { d:'2027-01-25', t:'Serengeti', tekst:'Endeløse sletter, og gode sjanser for løve, leopard, gepard og elefant.', r:[
-    ['Dag','Safari i Serengeti nasjonalpark',''],
-    ['Natt','Serengeti Queens Camp','Teltcamp. To dobbeltrom, alle måltider inkludert. <a href="https://youtu.be/aSvysiFXO4w">Se video fra campen</a>']],
-    galleri:[['camp-telt','Et av teltene hos Serengeti Queens Camp, sett utenfra']]},
+    ['Dag','Safari i Serengeti nasjonalpark','Valgfritt mot tillegg: ballongtur tidlig om morgenen, eller safari til fots.'],
+    ['Natt','Tukaone Mwaloni Camp','Teltcamp i luksusklassen. To rom, alle måltider inkludert.']]},
   { d:'2027-01-26', t:'Hel dag i Serengeti', r:[
     ['Dag','Safari hele dagen','Valgfritt mot tillegg: ballongtur tidlig om morgenen, eller safari til fots.'],
-    ['Natt','Serengeti Queens Camp','Alle måltider inkludert.']]},
-  { d:'2027-01-27', t:'Ndutu', tekst:'I januar og februar samler gnuene og sebraene seg vanligvis her, og det er nå kalvene blir født.', r:[
-    ['Dag','Safari i Ndutu',''],
-    ['Natt','Serengeti Queens Camp','Teltcamp. Alle måltider inkludert.']]},
-  { d:'2027-01-28', t:'Hel dag i Ndutu', r:[
-    ['Dag','Safari hele dagen','Valgfritt mot tillegg: ballongtur tidlig om morgenen.'],
-    ['Natt','Serengeti Queens Camp','Alle måltider inkludert.']]},
-  { d:'2027-01-29', t:'Ngorongoro-krateret', bilde:'ngorongoro', tekst:'Ned i et enormt vulkankrater med løver, hyener, flamingoer, elefanter og svarte neshorn.', r:[
-    ['Dag','Safari på kraterbunnen',''],
+    ['Natt','Tukaone Mwaloni Camp','Alle måltider inkludert.']]},
+  { d:'2027-01-27', t:'Tredje dag i Serengeti', r:[
+    ['Dag','Safari i Serengeti nasjonalpark','Valgfritt mot tillegg: ballongtur tidlig om morgenen.'],
+    ['Natt','Serengeti Queens Camp','Teltcamp. To dobbeltrom, alle måltider inkludert. <a href="https://youtu.be/aSvysiFXO4w">Se video fra campen</a>']],
+    galleri:[['camp-telt','Et av teltene hos Serengeti Queens Camp, sett utenfra']]},
+  { d:'2027-01-28', t:'Ngorongoro-krateret', bilde:'ngorongoro', tekst:'Ned i et enormt vulkankrater med løver, hyener, flamingoer, elefanter og svarte neshorn.', r:[
+    ['Dag','Safari på kraterbunnen hele dagen',''],
     ['Natt','Inoga Lodge','To dobbeltrom, alle måltider inkludert.']]},
-  { d:'2027-01-30', t:'Lake Manyara og tilbake til Arusha', tekst:'Siste safaridag, i skogen der løvene klatrer i trærne.', r:[
-    ['Morgen','Safari i Lake Manyara','Frokost og lunsj inkludert. Turen med Godlove slutter i Arusha.'],
-    ['Natt','Given House, Arusha','Samme sted som natt til 24. januar.']]}]},
+  { d:'2027-01-29', t:'Lake Eyasi', tekst:'Vi møter hadzabe, som fortsatt lever som jegere og samlere, og datoga.', r:[
+    ['Morgen','Besøk hos hadzabe og datoga',''],
+    ['Ettermiddag','Kaffeplantasje i Karatu',''],
+    ['Natt','Inoga Lodge','To dobbeltrom, alle måltider inkludert.']]},
+  { d:'2027-01-30', t:'Mto wa Mbu og tilbake til Arusha', tekst:'En livlig by der folk fra hele Tanzania bor side om side.', r:[
+    ['Morgen','Besøk i Mto wa Mbu og en masailandsby',''],
+    ['Lunsj','Hjemme hos en lokal familie',''],
+    ['Natt','Given House, Arusha','Samme sted som natt til 24. januar. Alle måltider inkludert.']]}]},
  { id:'pongwe', navn:'Pongwe', periode:'31. januar til 5. februar, på østkysten av Zanzibar', dager:[
   { d:'2027-01-31', t:'Fly til Zanzibar', bilde:'jambiani', r:[
+    ['Morgen','Frokost og kjøring til flyplassen i Arusha',''],
     ['12:30','Arusha til Zanzibar','Flightlink YS 104, lander 13:45. Oppmøte 10:30.'],
-    ['5 netter','Kimurimuri, Pongwe','Leilighet rett på stranden, med basseng i hagen. To soverom og en stue med seng, alle med eget bad. Vi lager mat selv eller spiser på restaurantene langs stranden.']]}]},
+    ['5 netter','Kimurimuri, Pongwe','Leilighet rett på stranden, med basseng i hagen. To soverom og en stue med seng, alle med eget bad. Vi lager mat selv eller spiser på restaurantene langs stranden.'],
+    ['Leiebil','Vi har bil hele tiden på Zanzibar','Fra 31. januar til 10. februar.']]}]},
  { id:'nungwi', navn:'Nungwi', periode:'5. til 10. februar, helt nord på Zanzibar', dager:[
   { d:'2027-02-05', t:'Videre til Nungwi', bilde:'nungwi', r:[
     ['5 netter','Nungwi','Hotell kommer.']]}]},
